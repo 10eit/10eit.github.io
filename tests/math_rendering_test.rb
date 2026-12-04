@@ -46,8 +46,36 @@ class MathRenderingTest < Minitest::Test
       next unless File.read(path).include?('$$')
       html = render(post(File.basename(path)))
       assert_equal 0, html.count('$'), path
-      expected_tables = path.end_with?('radiation.md') ? 3 : 0
+      expected_tables = {
+        '2023-12-28-radiation.md' => 3,
+        '2026-12-4-Loop.md' => 1
+      }.fetch(File.basename(path), 0)
       assert_equal expected_tables, html.scan('<table').size, path
     end
+  end
+
+  def test_loop_inline_and_display_math_keep_their_tex_and_block_structure
+    html = render(post('2026-12-4-Loop.md'))
+    assert_equal 13, html.scan(/\\\(/).size
+    assert_equal 1, html.scan(/\\\[/).size
+    assert_includes html, '\(x_K=(f_K\circ\cdots\circ f_1)(x_0)\)'
+    assert_includes html, '\(\Vert x_k - x_{k-1}\Vert / \Vert x_{k-1}\Vert\)'
+    assert_match(%r{</p>\s*\\\[x_\{k\+1\}=f_\\theta\(x_k\),\\qquad x_K=f_\\theta\^\{\\,K\}\(x_0\)\.\s*\\\]\s*<p>}, html)
+    refute_includes html, '$'
+  end
+
+  def test_loop_comparison_table_keeps_all_data_inside_a_scrollable_region
+    html = render(post('2026-12-4-Loop.md'))
+    assert_match(/<div class="table-scroll"[^>]*tabindex="0">\s*<table/, html)
+    table = html[/<table\b.*?<\/table>/m]
+    refute_nil table
+    assert_includes table, 'class="comparison-table"'
+    assert_includes table, 'aria-describedby="loop-table-note"'
+    assert_equal 7, table.scan('<tr>').size
+    assert_equal 36, table.scan(/<td\b/).size
+    ['−22.4 ± 7.2', '−22.0 ± 6.8', '−5.9 ± 6.1'].each do |gap|
+      assert_includes table, gap
+    end
+    assert_equal 5, html.scan('<img ').size
   end
 end

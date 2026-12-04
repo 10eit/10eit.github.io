@@ -142,9 +142,20 @@ img { max-width: 100%; height: auto; }
 .post-prose h2 { padding-bottom: 5px; border-bottom: 1px solid var(--border); }
 .post-prose ul, .post-prose ol { padding-left: 1.35em; }
 .post-prose li + li { margin-top: .35em; }
-.post-prose table { width: 100%; margin: 1.5em 0; border-collapse: collapse; font-size: .88rem; }
-.post-prose th, .post-prose td { padding: 7px 9px; border: 1px solid var(--border); }
-.post-prose th { background: var(--surface); font-weight: 400; }
+.post-prose table { width: 100%; margin: 1.5em 0; border-collapse: collapse; border-block: 1px solid #aeb7bc; font-size: .88rem; line-height: 1.55; font-variant-numeric: lining-nums tabular-nums; }
+.post-prose th, .post-prose td { padding: 12px 14px; border: 0; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.post-prose thead th { border-bottom-color: #aeb7bc; color: #555; background: var(--surface); font-weight: 500; }
+.post-prose tbody tr:last-child > * { border-bottom: 0; }
+.post-prose .table-scroll { max-width: 100%; margin: 1.8em 0 .65em; overflow-x: auto; overscroll-behavior-x: contain; }
+.post-prose .table-scroll table { margin: 0; }
+.post-prose .table-scroll-hint { display: none; margin: .65em 0; color: var(--muted); font-size: .75rem; }
+.post-prose .comparison-table { min-width: 640px; }
+.post-prose .comparison-table th, .post-prose .comparison-table td { white-space: nowrap; }
+.post-prose .comparison-table tbody tr:nth-child(odd) > * { border-bottom: 0; }
+.post-prose .comparison-table tbody tr:nth-child(even) > * { padding-top: 4px; }
+.post-prose .comparison-table tbody td:nth-child(2) { font-family: var(--font-en); }
+.post-prose .comparison-table tbody tr:nth-child(even) > :last-child { color: var(--link-dark); font-weight: 600; }
+.post-prose .table-note { margin: .65em 0 1.8em; color: var(--muted); font-size: .78rem; line-height: 1.65; }
 .post-prose img { display: block; margin: 1.7em auto; }
 .post-prose iframe { max-width: 100%; margin: 1.5em 0; border-color: var(--border) !important; }
 .post-prose mjx-container { color: var(--text); }
@@ -192,6 +203,7 @@ img { max-width: 100%; height: auto; }
 }
 
 @media (max-width: 700px) {
+  .post-prose .table-scroll-hint { display: block; }
   .friend-links { grid-template-columns: 1fr; }
   .publication { grid-template-columns: 1fr; gap: 18px; }
   .publication-image { position: static; width: min(38%, 10rem); justify-self: center; }
